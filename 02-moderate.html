@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Front Desk English · Moderate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F2E7; --paper-2:#EFE7D4; --ink:#20302C; --ink-soft:#4A5853;
+    --brass:#B98D4B; --brass-dark:#8C6A35; --accent:#4F6275; --accent-light:#E6EAEE;
+    --line:#DCD2BC; --red:#B6573F;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Work Sans', sans-serif;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:720px;margin:0 auto;padding:40px 22px 80px;}
+
+  .badge{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono', monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:var(--accent-light);border:1px solid var(--accent);padding:5px 12px;border-radius:999px;}
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  h1{font-family:'Fraunces', serif;font-weight:560;font-size:clamp(28px,5vw,42px);line-height:1.08;margin:16px 0 8px;letter-spacing:-.01em;}
+  .subtitle{color:var(--ink-soft);font-size:16px;margin:0 0 28px;max-width:54ch;}
+  hr.rule{border:none;border-top:1.5px solid var(--brass);margin:0 0 28px;}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:36px;}
+  @media(max-width:560px){.steps{grid-template-columns:repeat(2,1fr);}}
+  .step{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:12px 12px 11px;}
+  .step .n{font-family:'Space Mono',monospace;font-size:11px;color:var(--brass-dark);font-weight:700;}
+  .step p{margin:5px 0 0;font-size:12.5px;line-height:1.35;color:var(--ink-soft);}
+
+  .list{display:flex;flex-direction:column;gap:18px;}
+  .card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:20px 20px 18px;}
+  .card .label{font-family:'Space Mono',monospace;font-size:11px;color:var(--brass-dark);letter-spacing:.08em;text-transform:uppercase;}
+  .card .situation-title{font-family:'Fraunces',serif;font-size:18px;font-weight:600;margin:4px 0 12px;}
+
+  .guest-line{display:flex;align-items:flex-start;gap:10px;background:var(--accent-light);border-radius:10px;padding:12px 14px;margin-bottom:14px;}
+  .guest-line .who{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--accent);letter-spacing:.08em;display:block;margin-bottom:3px;}
+  .guest-line p{margin:0;font-size:15px;font-style:italic;line-height:1.4;}
+  .bell-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--paper);border:none;border-radius:999px;padding:7px 12px;font-family:'Work Sans',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;}
+  .bell-btn:hover{background:var(--brass-dark);}
+  .bell-btn.ringing svg{animation:ring .4s ease;}
+  @keyframes ring{0%,100%{transform:rotate(0);}20%{transform:rotate(-14deg);}40%{transform:rotate(12deg);}60%{transform:rotate(-8deg);}80%{transform:rotate(4deg);}}
+
+  .your-turn{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-family:'Space Mono',monospace;margin:0 0 10px;}
+  .vocaroo-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+  .voc-open-btn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap;}
+  .voc-open-btn:hover{background:var(--accent);color:#fff;}
+  .voc-input{flex:1;min-width:180px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-family:'Work Sans',sans-serif;background:#fff;color:var(--ink);}
+  .voc-input:focus{outline:none;border-color:var(--accent);}
+  .voc-save-btn{background:var(--ink);color:var(--paper);border:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;}
+  .voc-save-btn:hover{background:var(--brass-dark);}
+  .voc-status{font-size:12px;color:var(--ink-soft);margin:0 0 8px;}
+  .voc-status.error{color:var(--red);}
+  .voc-status.ok{color:var(--accent);}
+  .voc-embed{display:none;}
+  .voc-embed iframe{width:100%;height:60px;border:0;border-radius:8px;}
+
+  .hint-toggle{margin-top:12px;font-size:12.5px;color:var(--accent);background:none;border:none;cursor:pointer;text-decoration:underline;padding:0;font-family:'Work Sans',sans-serif;}
+  .hint{display:none;margin-top:8px;background:var(--paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--ink-soft);line-height:1.5;}
+  .hint.show{display:block;}
+
+  .summary{margin-top:36px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:20px;}
+  .summary h2{font-family:'Fraunces',serif;font-size:18px;margin:0 0 6px;}
+  .summary p.lead{font-size:12.5px;color:var(--ink-soft);margin:0 0 12px;}
+  .summary textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:'Space Mono',monospace;font-size:12px;color:var(--ink);background:#fff;resize:vertical;}
+  .copy-row{display:flex;align-items:center;gap:10px;margin-top:10px;}
+  .copy-btn{background:var(--ink);color:var(--paper);border:none;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;}
+  .copy-btn:hover{background:var(--brass-dark);}
+  .copy-status{font-size:12px;color:var(--ink-soft);}
+
+  @media (prefers-reduced-motion: reduce){.bell-btn.ringing svg{animation:none;}}
+
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
+  footer b{color:var(--ink);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge"><span class="dot"></span>Front Desk English · Level Moderate</span>
+    <h1>Let's Speak and Respond</h1>
+    <p class="subtitle">Choose situations and respond as a hotel staff member, using polite hospitality expressions.</p>
+  </header>
+  <hr class="rule">
+
+  <div class="steps">
+    <div class="step"><div class="n">01</div><p>Choose a situation</p></div>
+    <div class="step"><div class="n">02</div><p>Respond as hotel staff</p></div>
+    <div class="step"><div class="n">03</div><p>Use polite expressions</p></div>
+    <div class="step"><div class="n">04</div><p>Record on Vocaroo &amp; paste the link</p></div>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div class="summary">
+    <h2>Recording Links Summary</h2>
+    <p class="lead">Copy this list and submit it to your teacher (paste into Google Form / Classroom / WhatsApp).</p>
+    <textarea id="summaryBox" readonly></textarea>
+    <div class="copy-row">
+      <button class="copy-btn" id="copyAllBtn">Copy All Links</button>
+      <span class="copy-status" id="copyStatus"></span>
+    </div>
+  </div>
+
+  <footer>
+    <b>Note for students:</b> press the bell to hear the guest, think about your reply, then click "Open Vocaroo", record your answer, copy the link Vocaroo gives you, and paste it into the box below. There's no single "correct" answer — tap "Need an idea?" for a phrase starter.<br>
+    <b>Note for teachers:</b> guest audio is generated live by the browser's voice. Vocaroo (vocaroo.com) is a free, login-free voice recorder — students record there and paste the share link back here. The summary box at the bottom collects every link for easy submission.
+  </footer>
+</div>
+
+<script>
+const situations = [
+  {
+    label: "Situation 1 · Guest Inquiry",
+    title: "A guest asks about breakfast time",
+    guest: "Excuse me, what time is breakfast served?",
+    hint: "Try: state the time clearly, name the location, and offer further help — e.g. \"Breakfast is served from 6 to 10 in the morning at our restaurant on the ground floor. Is there anything else I can help you with?\""
+  },
+  {
+    label: "Situation 2 · Room Reservation",
+    title: "A guest wants to book a room",
+    guest: "I would like to book a room for two nights.",
+    hint: "Try: confirm the request, ask for dates or room type, and stay welcoming — e.g. \"Certainly. May I know your preferred check-in date and room type, please?\""
+  },
+  {
+    label: "Situation 3 · Asking for Information",
+    title: "A guest asks about their room floor",
+    guest: "What floor is my room on?",
+    hint: "Try: check politely, then give a clear answer — e.g. \"One moment, please. Your room is on the fifth floor, near the elevator.\""
+  }
+];
+
+const bellIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`;
+const micIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>`;
+
+const list = document.getElementById('list');
+situations.forEach((s) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.dataset.label = `${s.label}: ${s.title}`;
+  card.innerHTML = `
+    <div class="label">${s.label}</div>
+    <div class="situation-title">${s.title}</div>
+    <div class="guest-line">
+      <button class="bell-btn" data-text="${s.guest.replace(/"/g,'&quot;')}">${bellIcon}Listen</button>
+      <div>
+        <span class="who">GUEST SAYS</span>
+        <p>&ldquo;${s.guest}&rdquo;</p>
+      </div>
+    </div>
+    <p class="your-turn">Your response — record on Vocaroo</p>
+    <div class="vocaroo-row">
+      <a class="voc-open-btn" href="https://vocaroo.com/" target="_blank" rel="noopener">${micIcon}Open Vocaroo</a>
+      <input type="text" class="voc-input" placeholder="Paste your Vocaroo link here">
+      <button class="voc-save-btn">Save</button>
+    </div>
+    <p class="voc-status">Record on Vocaroo, copy the link, then paste it here.</p>
+    <div class="voc-embed"></div>
+    <button class="hint-toggle">Need an idea?</button>
+    <div class="hint">${s.hint}</div>
+  `;
+  list.appendChild(card);
+});
+
+document.querySelectorAll('.hint-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const hint = btn.nextElementSibling;
+    hint.classList.toggle('show');
+    btn.textContent = hint.classList.contains('show') ? 'Hide idea' : 'Need an idea?';
+  });
+});
+
+let englishVoice = null;
+function loadVoices(){
+  const voices = speechSynthesis.getVoices();
+  if (voices.length) englishVoice = voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang.startsWith('en'));
+}
+speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+document.querySelectorAll('.bell-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const text = btn.getAttribute('data-text');
+    if (!('speechSynthesis' in window)) { alert('Browser kamu belum mendukung audio otomatis. Coba pakai Chrome/Edge terbaru.'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.92;
+    if (englishVoice) u.voice = englishVoice;
+    btn.classList.add('ringing');
+    setTimeout(()=>btn.classList.remove('ringing'), 400);
+    speechSynthesis.speak(u);
+  });
+});
+
+function extractVocarooId(url){
+  const m = url.match(/(?:vocaroo\.com|voca\.ro)\/(?:embed\/)?([a-zA-Z0-9]+)/i);
+  return m ? m[1] : null;
+}
+
+function buildSummary(){
+  const lines = [];
+  document.querySelectorAll('.card').forEach((card) => {
+    if (card.dataset.link) lines.push(`${card.dataset.label} -> ${card.dataset.link}`);
+  });
+  const box = document.getElementById('summaryBox');
+  box.value = lines.length
+    ? `FRONT DESK ENGLISH - LEVEL MODERATE\n\n${lines.join('\n')}`
+    : 'Belum ada rekaman yang disimpan. Tautan Vocaroo akan muncul di sini setelah kamu menyimpannya.';
+}
+buildSummary();
+
+document.querySelectorAll('.voc-save-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.card');
+    const input = card.querySelector('.voc-input');
+    const status = card.querySelector('.voc-status');
+    const embedWrap = card.querySelector('.voc-embed');
+    const id = extractVocarooId(input.value.trim());
+    if (!id) {
+      status.textContent = 'Link belum valid. Pastikan link disalin dari vocaroo.com setelah selesai merekam.';
+      status.classList.add('error'); status.classList.remove('ok');
+      return;
+    }
+    card.dataset.link = `https://vocaroo.com/${id}`;
+    embedWrap.innerHTML = `<iframe src="https://vocaroo.com/embed/${id}" allow="autoplay"></iframe>`;
+    embedWrap.style.display = 'block';
+    status.textContent = 'Rekaman tersimpan ✓ — dengarkan di bawah ini.';
+    status.classList.add('ok'); status.classList.remove('error');
+    buildSummary();
+  });
+});
+
+document.getElementById('copyAllBtn').addEventListener('click', async () => {
+  const box = document.getElementById('summaryBox');
+  const statusEl = document.getElementById('copyStatus');
+  try {
+    await navigator.clipboard.writeText(box.value);
+    statusEl.textContent = 'Tersalin ✓';
+  } catch (e) {
+    box.select();
+    statusEl.textContent = 'Tekan Ctrl/Cmd+C untuk menyalin manual.';
+  }
+  setTimeout(() => { statusEl.textContent = ''; }, 3000);
+});
+</script>
+</body>
+</html>
